@@ -133,9 +133,7 @@ const styles = StyleSheet.create({
   },
   header: {
     flexDirection: "row",
-    marginTop: scale(10),
     marginHorizontal: scale(10),
-    paddingTop: scale(30),
   },
   title: {
     fontSize: scale(23),

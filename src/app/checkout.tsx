@@ -272,9 +272,7 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    marginTop: scale(10),
     marginHorizontal: scale(10),
-    paddingTop: scale(25),
   },
   title: {
     fontSize: scale(23),

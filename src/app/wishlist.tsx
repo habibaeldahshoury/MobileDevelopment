@@ -66,9 +66,7 @@ const styles = StyleSheet.create({
   },
   header: {
     flexDirection: "row",
-    marginTop: scale(10),
     marginHorizontal: scale(10),
-    paddingTop: scale(30),
   },
   itemCount: {
     color: "#6B7280",
