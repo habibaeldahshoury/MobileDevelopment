@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { router } from 'expo-router';
+import { useProducts, type OrderStatus } from '../context/products';
 
 const FILTERS = ['All', 'Delivered', 'Processing', 'Cancelled'] as const;
 
@@ -67,9 +68,9 @@ const STATUS_CLASSES: Record<OrderStatus, { badge: string; text: string }> = {
   Cancelled: { badge: 'bg-gray-100', text: 'text-muted' },
 };
 
-function OrderCard({ order }: { order: Order }) {
+function OrderCard({ order }: { order: ReturnType<typeof useProducts>["orders"][number] }) {
   const status = STATUS_CLASSES[order.status];
-  const itemCount = order.items.length;
+  const itemCount = order.items.reduce((sum, item) => sum + item.quantity, 0);
   return (
     <View className="rounded-2xl border border-gray-200 bg-surface p-4">
       <View className="flex-row items-start justify-between gap-3">
@@ -109,6 +110,7 @@ function OrderCard({ order }: { order: Order }) {
                 total: order.total,
                 date: order.date,
                 status: order.status,
+                address: order.address,
               },
             })
           }
@@ -121,8 +123,9 @@ function OrderCard({ order }: { order: Order }) {
 }
 
 export default function OrderHistoryScreen() {
+  const { orders } = useProducts();
   const [filter, setFilter] = useState<Filter>('All');
-  const orders = filter === 'All' ? ORDERS : ORDERS.filter(order => order.status === filter);
+  const filteredOrders = filter === 'All' ? orders : orders.filter(order => order.status === filter);
 
   return (
     <ScrollView
@@ -160,9 +163,9 @@ export default function OrderHistoryScreen() {
         })}
       </ScrollView>
 
-      {orders.length > 0 ? (
+      {filteredOrders.length > 0 ? (
         <View className="gap-3">
-          {orders.map(order => (
+          {filteredOrders.map(order => (
             <OrderCard key={order.id} order={order} />
           ))}
         </View>

@@ -14,7 +14,7 @@ export default function SearchResultsScreen() {
 
   const visibleProducts = terms.length
     ? products.filter(product => {
-        const name = normalizeText(product.name);
+        const name = normalizeText(`${product.name} ${product.category}`);
         return terms.every(term => name.includes(normalizeText(term)));
       })
     : products;
@@ -44,3 +44,4 @@ export default function SearchResultsScreen() {
     </ScrollView>
   );
 }
+
