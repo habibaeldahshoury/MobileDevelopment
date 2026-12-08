@@ -1,6 +1,7 @@
 import BackButton from "@/components/BackButton";
 import ProductCardCart from "../components/ProductCardCart";
 import { useProducts } from "../context/products";
+import { formatPrice } from "../utils/format";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import { Link } from "expo-router";
 import {
@@ -90,24 +91,24 @@ export default function CartScreen() {
         <View style={styles.summaryContainer}>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Subtotal</Text>
-            <Text style={styles.summaryValue}>${subtotal.toFixed(2)}</Text>
+            <Text style={styles.summaryValue}>{formatPrice(subtotal)}</Text>
           </View>
 
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Discount</Text>
-            <Text style={styles.discountValue}>-${discount.toFixed(2)}</Text>
+            <Text style={styles.discountValue}>-{formatPrice(discount)}</Text>
           </View>
 
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Shipping</Text>
-            <Text style={styles.summaryValue}>${shipping.toFixed(2)}</Text>
+            <Text style={styles.summaryValue}>{formatPrice(shipping)}</Text>
           </View>
 
           <View style={styles.divider} />
 
           <View style={styles.totalRow}>
             <Text style={styles.totalLabel}>Total</Text>
-            <Text style={styles.totalValue}>${total.toFixed(2)}</Text>
+            <Text style={styles.totalValue}>{formatPrice(total)}</Text>
           </View>
 
           <Link href="/checkout" asChild>

@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { scale } from "react-native-size-matters";
 import type { Product } from "../data/products";
+import { formatPrice } from "../utils/format";
 
 type ProductCardCartProps = {
   product: Product & { quantity: number };
@@ -36,7 +37,7 @@ const ProductCardCart = ({
         <View style={styles.productInfo}>
           <Text style={styles.productTitle}>{product.name}</Text>
           <Text style={{ color: "#6B7280" }}>{product.category}</Text>
-          <Text style={styles.productPrice}>${product.price.toFixed(2)}</Text>
+          <Text style={styles.productPrice}>{formatPrice(product.price)}</Text>
           {product.oldPrice ? (
             <View style={styles.discountBadge}>
               <Text style={styles.discountText}>
