@@ -28,14 +28,14 @@ export default function OrderSuccess() {
       <View style={styles.footer}>
         <TouchableOpacity
           style={styles.primaryButton}
-          onPress={() => router.replace("/order-history" as any)} // Make sure this works in the combined app TO-DO
+          onPress={() => router.replace("/order-history")}
         >
           <Text style={styles.primaryButtonText}>View Order History</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.secondaryButton}
-          onPress={() => router.replace("/" as any)} // Navigate to the home screen TO-DO
+          onPress={() => router.replace("/")}
         >
           <Text style={styles.secondaryButtonText}>Continue Shopping</Text>
         </TouchableOpacity>

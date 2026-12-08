@@ -57,7 +57,7 @@ export default function CheckoutScreen() {
       const product = products.find((p) => p.id === item.id);
       return product ? { ...product, quantity: item.quantity } : null;
     })
-    .filter(Boolean) as any[];
+    .filter((item) => item !== null);
 
   const isCartEmpty = cartItems.length === 0;
   const { totalAmount } = calculateOrderSummary(cartItems, deliveryMethod);
@@ -96,7 +96,7 @@ export default function CheckoutScreen() {
   };
 
   const handleSelectAddress = () => {
-    router.push("/select-address" as any);
+    router.push("/select-address");
   };
 
   const handlePlaceOrder = async () => {
