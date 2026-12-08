@@ -11,6 +11,7 @@ import {
 import { scale } from "react-native-size-matters";
 import Rating from "../components/Rating";
 import type { Product } from "../data/products";
+import { formatPrice } from "../utils/format";
 
 type ProductCardWishlistProps = {
   product: Product;
@@ -28,7 +29,7 @@ const ProductCardWishlist = ({
         <View style={styles.productInfo}>
           <Text style={styles.productTitle}>{product.name}</Text>
           <Text style={{ color: "#6B7280" }}>{product.category}</Text>
-          <Text style={styles.productPrice}>${product.price.toFixed(2)}</Text>
+          <Text style={styles.productPrice}>{formatPrice(product.price)}</Text>
           <Rating />
         </View>
         <TouchableOpacity
