@@ -40,7 +40,7 @@ export default function DeliveryMethodSelector({
             <Text style={styles.methodTitle}>Standard Delivery</Text>
             <Text style={styles.methodSubtitle}>3 - 5 business days</Text>
           </View>
-          <Text style={styles.methodPrice}>$5.00</Text>
+          <Text style={styles.methodPrice}>5 EGP</Text>
         </TouchableOpacity>
 
         <View style={styles.innerDivider} />
@@ -67,7 +67,7 @@ export default function DeliveryMethodSelector({
             <Text style={styles.methodTitle}>Express Delivery</Text>
             <Text style={styles.methodSubtitle}>1 - 2 business days</Text>
           </View>
-          <Text style={styles.methodPrice}>$12.00</Text>
+          <Text style={styles.methodPrice}>12 EGP</Text>
         </TouchableOpacity>
       </View>
     </View>
