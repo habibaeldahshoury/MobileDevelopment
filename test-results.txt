@@ -1,0 +1,18 @@
+
+> project_ecom@1.0.0 test
+> node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --test tests/checkout.test.ts tests/geocoding.test.ts tests/profile.test.ts tests/reviews.test.ts
+
+✔ calculateOrderSummary returns correct totals for discounted cart (2.8122ms)
+✔ validateCheckout catches missing address and invalid VISA payment details (0.9379ms)
+✔ parseReverseGeocode picks the street-level Google result and extracts address parts (1.8848ms)
+✔ parseReverseGeocode turns Google error statuses into clear messages (0.4807ms)
+✔ validateProfile rejects invalid input and accepts a valid profile (1.2726ms)
+✔ validateReview requires a 1-5 star rating and a 3-500 character comment (2.4954ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 185.0159

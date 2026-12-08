@@ -21,11 +21,18 @@
     },
     "web": {
       "bundler": "metro",
+      "output": "server",
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-router",
-      "expo-image"
+      "expo-image",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow the app to use your location to select a delivery address."
+        }
+      ]
     ]
   }
 }
