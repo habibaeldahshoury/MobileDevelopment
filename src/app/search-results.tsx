@@ -1,4 +1,4 @@
-﻿import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { ProductCard } from '@/components/ProductCardSearch';
 import { products } from '@/data/products';
@@ -29,7 +29,7 @@ export default function SearchResultsScreen() {
         <Text className="mt-1 text-sm text-muted">
           {query
             ? `${visibleProducts.length} ${visibleProducts.length === 1 ? 'result' : 'results'} for "${query}"`
-            : `Browse all ${products.length} items`}
+            : `Clothes · ${products.length} items`}
         </Text>
       </View>
 
