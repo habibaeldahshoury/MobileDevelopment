@@ -1,4 +1,4 @@
-﻿import { getDb } from "@/server/db";
+import { getDb } from "@/server/db";
 import { readJson, route, userIdFrom } from "@/server/http";
 import { profileFrom, saveProfile } from "@/server/profile";
 

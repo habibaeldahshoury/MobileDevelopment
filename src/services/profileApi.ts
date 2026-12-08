@@ -1,4 +1,4 @@
-﻿import type { UserProfile } from "@/data/orders";
+import type { UserProfile } from "@/data/orders";
 import { request } from "./api";
 
 export const profileApi = {

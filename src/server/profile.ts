@@ -1,4 +1,4 @@
-﻿import type { UserProfile } from "@/data/orders";
+import type { UserProfile } from "@/data/orders";
 import { validateProfile } from "@/utils/profile";
 import { assertValid, HttpError } from "./http";
 import type { Row, Sql } from "./sql";
