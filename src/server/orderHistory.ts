@@ -1,4 +1,4 @@
-﻿import { SEED_ORDERS, type OrderRecord } from "@/data/orders";
+import { SEED_ORDERS, type OrderRecord } from "@/data/orders";
 import { toOrderRecord } from "./orders";
 import type { Row, Sql } from "./sql";
 

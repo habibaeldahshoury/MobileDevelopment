@@ -1,4 +1,4 @@
-﻿export function validateProfile(input: { name: string; email: string }) {
+export function validateProfile(input: { name: string; email: string }) {
   const errors: Record<string, string> = {};
   const name = input.name.trim();
   const email = input.email.trim();

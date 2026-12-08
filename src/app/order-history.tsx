@@ -6,61 +6,6 @@ import { useProducts, type OrderStatus } from '../context/products';
 const FILTERS = ['All', 'Delivered', 'Processing', 'Cancelled'] as const;
 
 type Filter = (typeof FILTERS)[number];
-type OrderStatus = Exclude<Filter, 'All'>;
-
-type Order = {
-  id: string;
-  date: string;
-  status: OrderStatus;
-  items: { name: string }[];
-  total: string;
-};
-
-// Newest first.
-const ORDERS: Order[] = [
-  {
-    id: '333',
-    date: 'Oct 27, 2026',
-    status: 'Delivered',
-    items: [{ name: 'T-shirt' }, { name: 'Orbit Bluetooth Speaker' }],
-    total: '350 EGP',
-  },
-  {
-    id: '535',
-    date: 'Oct 26, 2026',
-    status: 'Processing',
-    items: [{ name: 'Black Skirt' }],
-    total: '200 EGP',
-  },
-  {
-    id: '552',
-    date: 'Oct 23, 2026',
-    status: 'Delivered',
-    items: [{ name: 'White Skirt' }],
-    total: '400 EGP',
-  },
-  {
-    id: '889',
-    date: 'Oct 22, 2026',
-    status: 'Cancelled',
-    items: [{ name: 'Pink Dress' }],
-    total: '1699 EGP',
-  },
-  {
-    id: '529',
-    date: 'Oct 20, 2026',
-    status: 'Cancelled',
-    items: [{ name: 'Black Dress' }],
-    total: '1500 EGP',
-  },
-  {
-    id: '520',
-    date: 'Sep 26, 2026',
-    status: 'Cancelled',
-    items: [{ name: 'Black Dress' }],
-    total: '1500 EGP',
-  },
-];
 
 const STATUS_CLASSES: Record<OrderStatus, { badge: string; text: string }> = {
   Delivered: { badge: 'bg-primary/10', text: 'text-primary' },
@@ -137,7 +82,7 @@ export default function OrderHistoryScreen() {
           accessibilityRole="button"
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/profile'))}
           className="mb-2 self-start active:opacity-70">
-          <Text className="text-sm font-semibold text-primary">‹ Profile</Text>
+          <Text className="text-sm font-semibold text-primary">← Profile</Text>
         </Pressable>
         <Text className="text-[26px] font-bold tracking-tight text-foreground">Order history</Text>
         <Text className="mt-1 text-sm text-muted">Track and review your past orders.</Text>
