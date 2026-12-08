@@ -1,4 +1,13 @@
-export const reviews = [
+export type Review = {
+  id: string;
+  productId: string;
+  user: string;
+  rating: number;
+  comment: string;
+  createdAt?: string;
+};
+
+export const reviews: Review[] = [
   { id: "r1", productId: "p1", user: "Sara", rating: 5, comment: "Great fit and very soft!" },
   { id: "r2", productId: "p1", user: "Omar", rating: 4, comment: "Good quality for the price." },
   { id: "r3", productId: "p1", user: "Nour", rating: 5, comment: "Exactly like the photos." },

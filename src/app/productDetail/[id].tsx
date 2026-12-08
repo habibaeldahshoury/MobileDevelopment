@@ -1,10 +1,12 @@
 import BackButton from "@/components/BackButton";
 import ReviewItem from "@/components/ReviewProduct";
 import { useProducts } from "@/context/products";
-import { reviews } from "@/data/reviews";
+import { useReviews } from "@/hooks/useReviews";
+import colors from "@/theme/colors";
+import { formatPrice } from "@/utils/format";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Image, Pressable, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from "react-native";
 
 export default function ProductScreen() {
   const { id } = useLocalSearchParams<{ id?: string | string[] }>();
@@ -13,6 +15,8 @@ export default function ProductScreen() {
   const product = products.find((p) => p.id === productId);
   const [size, setSize] = useState(product?.sizes[0] ?? "");
   const [color, setColor] = useState(product?.colors[0] ?? "");
+  const { reviews: productReviews, status: reviewStatus, error: reviewError, reload: reloadReviews } =
+    useReviews(product?.id);
 
   if (!product) {
     return (
@@ -23,7 +27,6 @@ export default function ProductScreen() {
     );
   }
 
-  const productReviews = reviews.filter((r) => r.productId === product.id);
   const fav = isWishlisted(product.id);
   const inCart = isInCart(product.id);
 
@@ -35,7 +38,7 @@ export default function ProductScreen() {
       />
       <Image source={{ uri: product.image }} className="h-[380px] rounded-2xl bg-gray-200" />
       <Text className="text-2xl font-extrabold text-foreground">{product.name}</Text>
-      <Text className="text-xl font-bold text-primary">{product.price} EGP</Text>
+      <Text className="text-xl font-bold text-primary">{formatPrice(product.price)}</Text>
       <Text className="text-muted">{product.description}</Text>
 
       <Text className="mt-2.5 text-[17px] font-bold text-foreground">Size</Text>
@@ -85,9 +88,20 @@ export default function ProductScreen() {
       </Pressable>
 
       <Text className="mt-2.5 text-[17px] font-bold text-foreground">Reviews</Text>
-      {productReviews.slice(0, 2).map((r) => (
-        <ReviewItem key={r.id} user={r.user} rating={r.rating} comment={r.comment} />
-      ))}
+      {reviewStatus === "loading" ? (
+        <ActivityIndicator color={colors.primary} style={{ paddingVertical: 12 }} />
+      ) : reviewStatus === "error" ? (
+        <Pressable onPress={reloadReviews} className="rounded-[14px] bg-surface p-3.5 active:opacity-70">
+          <Text className="text-sm text-red-600">{reviewError}</Text>
+          <Text className="mt-1 text-xs font-bold text-primary">Tap to retry</Text>
+        </Pressable>
+      ) : productReviews.length === 0 ? (
+        <Text className="text-sm text-muted">No reviews yet. Be the first to share your thoughts.</Text>
+      ) : (
+        productReviews.slice(0, 2).map((r) => (
+          <ReviewItem key={r.id} user={r.user} rating={r.rating} comment={r.comment} />
+        ))
+      )}
       <Pressable onPress={() => router.push(`/reviews/${product.id}` as const)}>
         <Text className="p-2 text-center font-bold text-primary">Read more reviews →</Text>
       </Pressable>
