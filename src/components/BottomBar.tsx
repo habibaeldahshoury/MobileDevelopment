@@ -26,7 +26,7 @@ export default function BottomBar() {
         return (
           <Pressable
             key={tab.label}
-            onPress={() => router.replace(tab.path as any)}
+            onPress={() => router.replace(tab.path)}
             className="flex-1 items-center gap-0.5"
           >
             <Text className={`text-[22px] ${active ? "opacity-100" : "opacity-[.45]"}`}>{tab.emoji}</Text>

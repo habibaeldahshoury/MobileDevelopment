@@ -1,15 +1,18 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { formatPrice } from "@/utils/format";
+import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { scale } from "react-native-size-matters";
 
 type CheckoutBottomBarProps = {
   totalAmount: number;
   disabled: boolean;
+  loading?: boolean;
   onPlaceOrder: () => void;
 };
 
 export default function CheckoutBottomBar({
   totalAmount,
   disabled,
+  loading = false,
   onPlaceOrder,
 }: CheckoutBottomBarProps) {
   return (
@@ -22,11 +25,15 @@ export default function CheckoutBottomBar({
         onPress={onPlaceOrder}
         disabled={disabled}
       >
-        <Text style={styles.placeOrderText}>
-          {disabled
-            ? "Cart is Empty"
-            : `Place Order • $${totalAmount.toFixed(2)}`}
-        </Text>
+        {loading ? (
+          <ActivityIndicator color="#FFFFFF" />
+        ) : (
+          <Text style={styles.placeOrderText}>
+            {disabled
+              ? "Cart is Empty"
+              : `Place Order • ${formatPrice(totalAmount)}`}
+          </Text>
+        )}
       </TouchableOpacity>
     </View>
   );

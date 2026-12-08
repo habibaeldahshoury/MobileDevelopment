@@ -31,7 +31,7 @@ export default function CartScreen() {
       const product = products.find((p) => p.id === item.id);
       return product ? { ...product, quantity: item.quantity } : null;
     })
-    .filter(Boolean) as any[];
+    .filter((item) => item !== null);
 
   //order summary calculations
   const subtotal = cartItems.reduce(
